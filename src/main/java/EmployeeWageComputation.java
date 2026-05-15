@@ -5,32 +5,45 @@ public class EmployeeWageComputation {
 
         System.out.println("Welcome to Employee Wage Computation Program");
 
-        // WAGES
-        int WAGE_PER_HOUR  = 20 ;
-
-        // WORKING HOURS
-
-        int FULL_DAY = 8 ;
-        int HALF_DAY = 4;
 
         // CONSTANTS
         int IS_PRESENT = 1;
+        int WAGE_PER_HOUR  = 20 ;
+        int FULL_DAY = 8 ;
+        int HALF_DAY = 4;
+        int FULL_TIME = 1;
+        int PART_TIME = 2;
 
         // RANDOM ATTENDANCE
         double randomValue = Math.random();
 
-        int employeeCheck = (int) (randomValue * 2);
+        // RANDOM EMPLOYEE CHECK
+        int employeeCheck = (int)(Math.random() * 3);
 
-        // CHECK ATTENDANCE
-        if (employeeCheck == IS_PRESENT) {
+        int workingHours = 0;
 
-            System.out.println("Employee is Present");
-            int wage = WAGE_PER_HOUR * FULL_DAY;
-            System.out.println("wage : " + wage);
+        // CHECK EMPLOYEE TYPE
+        if (employeeCheck == FULL_TIME) {
+
+            System.out.println("Employee is Full Time");
+
+            workingHours = FULL_DAY;
+
+        } else if (employeeCheck == PART_TIME) {
+
+            System.out.println("Employee is Part Time");
+
+            workingHours = PART_TIME;
+
         } else {
 
             System.out.println("Employee is Absent");
 
         }
+
+        // CALCULATE WAGE
+        int dailyWage = workingHours * WAGE_PER_HOUR;
+
+        System.out.println("Daily Wage : " + dailyWage);
     }
 }
