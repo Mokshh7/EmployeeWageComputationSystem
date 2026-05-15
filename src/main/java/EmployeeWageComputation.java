@@ -13,38 +13,54 @@ public class EmployeeWageComputation {
         final int FULL_DAY_HOURS = 8;
         final int PART_TIME_HOURS = 4;
 
-        // RANDOM EMPLOYEE CHECK
-        int employeeCheck = (int)(Math.random() * 3);
+        final int WORKING_DAYS_PER_MONTH = 20;
 
-        int workingHours = 0;
+        int totalMonthlyWage = 0;
 
-        // SWITCH CASE
-        switch (employeeCheck) {
+        // LOOP FOR 20 DAYS
+        for (int day = 1; day <= WORKING_DAYS_PER_MONTH; day++) {
 
-            case FULL_TIME:
+            System.out.println("\nDay : " + day);
 
-                System.out.println("Employee is Full Time");
+            // RANDOM EMPLOYEE CHECK
+            int employeeCheck = (int)(Math.random() * 3);
 
-                workingHours = FULL_DAY_HOURS;
+            int workingHours = 0;
 
-                break;
+            // SWITCH CASE
+            switch (employeeCheck) {
 
-            case PART_TIME:
+                case FULL_TIME:
 
-                System.out.println("Employee is Part Time");
+                    System.out.println("Employee is Full Time");
 
-                workingHours = PART_TIME_HOURS;
+                    workingHours = FULL_DAY_HOURS;
 
-                break;
+                    break;
 
-            default:
+                case PART_TIME:
 
-                System.out.println("Employee is Absent");
+                    System.out.println("Employee is Part Time");
+
+                    workingHours = PART_TIME_HOURS;
+
+                    break;
+
+                default:
+
+                    System.out.println("Employee is Absent");
+            }
+
+            // DAILY WAGE
+            int dailyWage = workingHours * WAGE_PER_HOUR;
+
+            System.out.println("Daily Wage : " + dailyWage);
+
+            // ADD TO MONTHLY WAGE
+            totalMonthlyWage = totalMonthlyWage + dailyWage;
         }
 
-        // CALCULATE WAGE
-        int dailyWage = workingHours * WAGE_PER_HOUR;
-
-        System.out.println("Daily Wage : " + dailyWage);
+        // FINAL OUTPUT
+        System.out.println("\nTotal Monthly Wage : " + totalMonthlyWage);
     }
 }
